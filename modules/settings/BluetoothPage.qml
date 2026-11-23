@@ -76,7 +76,7 @@ ColumnLayout {
 
     SettingsSwitch {
         Layout.fillWidth: true
-        label: "Bluetooth"
+        label: "Adapter"
         status: !root.adapter ? "No adapter"
               : root.adapter.state === BluetoothAdapterState.Blocked ? "Blocked by rfkill"
               : !root.powered ? "Off"
