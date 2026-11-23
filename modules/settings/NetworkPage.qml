@@ -11,13 +11,15 @@ import QtQuick.Layouts
 ColumnLayout {
     id: root
 
-    // True while this tab is on screen; scanning only runs then
+    // True while this page is on screen; scanning only runs then
     property bool active: false
     // SSID the password bar is open for
     property string passwordFor: ""
 
     spacing: Theme.spaceSm
     onActiveChanged: if (!active) passwordFor = ""
+    // The Binding leaves the scanner as it was when the window closes and the page goes away
+    Component.onDestruction: if (Wifi.device) Wifi.device.scannerEnabled = false
 
     Binding {
         target: Wifi.device

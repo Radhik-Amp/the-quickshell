@@ -94,6 +94,7 @@ Singleton {
     readonly property string iconDisk: "\u{F02CA}"
     readonly property string iconTasks: "\u{F0279}"
     readonly property string iconExpand: "\u{F004C}"
+    readonly property string iconSettings: "\u{F0493}"
     readonly property string iconChevronRight: "\u{F0142}"
     readonly property string iconChevronLeft: "\u{F0141}"
     readonly property string iconClose: "\u{F0156}"

@@ -18,5 +18,5 @@ Scope {
     MediaCenter {}
     WeatherCenter {}
     SystemCenter {}
-    SettingsPanel {}
+    SettingsWindow {}
 }

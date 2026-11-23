@@ -9,7 +9,6 @@ import QtQuick.Layouts
 
 ColumnLayout {
     id: root
-
     property bool active: false
 
     readonly property BluetoothAdapter adapter: Bluetooth.defaultAdapter
@@ -17,10 +16,8 @@ ColumnLayout {
     readonly property var devices: adapter?.devices.values ?? []
     readonly property var connected: devices.filter(d => d.connected)
         .sort((a, b) => a.name.localeCompare(b.name))
-    // Paired before but not connected right now
     readonly property var known: devices.filter(d => (d.paired || d.bonded) && !d.connected)
         .sort((a, b) => a.name.localeCompare(b.name))
-    // Never paired; skips anonymous beacons that advertise no name
     readonly property var available: devices.filter(d => !d.paired && !d.bonded && !d.connected && d.deviceName !== "")
         .sort((a, b) => a.name.localeCompare(b.name))
 
@@ -34,6 +31,7 @@ ColumnLayout {
     }
     onActiveChanged: syncDiscovery()
     onPoweredChanged: syncDiscovery()
+    Component.onDestruction: if (adapter?.discovering) adapter.discovering = false
 
     Connections {
         target: root.pendingConnect

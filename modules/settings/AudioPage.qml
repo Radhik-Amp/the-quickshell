@@ -11,6 +11,8 @@ import QtQuick.Layouts
 Flickable {
     id: root
 
+    property bool active: false
+
     clip: true
     contentHeight: column.implicitHeight
     boundsBehavior: Flickable.StopAtBounds

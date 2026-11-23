@@ -1,4 +1,6 @@
+import qs.config
 import qs.components
+import qs.services
 import Quickshell
 import Quickshell.Io
 import QtQuick
@@ -51,5 +53,11 @@ RowLayout {
     StyledText {
         visible: root.uptimeSeconds > 0
         text: root.formatUptime(root.uptimeSeconds)
+    }
+
+    IconButton {
+        text: Theme.iconSettings
+        font.pixelSize: Theme.fontSize + 2
+        onClicked: SettingsState.open("")
     }
 }
