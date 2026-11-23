@@ -15,9 +15,13 @@ ColumnLayout {
     readonly property BluetoothAdapter adapter: Bluetooth.defaultAdapter
     readonly property bool powered: adapter?.enabled ?? false
     readonly property var devices: adapter?.devices.values ?? []
-    readonly property var paired: devices.filter(d => d.paired || d.bonded)
-        .sort((a, b) => (b.connected - a.connected) || a.name.localeCompare(b.name))
-    readonly property var available: devices.filter(d => !d.paired && !d.bonded && d.deviceName !== "")
+    readonly property var connected: devices.filter(d => d.connected)
+        .sort((a, b) => a.name.localeCompare(b.name))
+    // Paired before but not connected right now
+    readonly property var known: devices.filter(d => (d.paired || d.bonded) && !d.connected)
+        .sort((a, b) => a.name.localeCompare(b.name))
+    // Never paired; skips anonymous beacons that advertise no name
+    readonly property var available: devices.filter(d => !d.paired && !d.bonded && !d.connected && d.deviceName !== "")
         .sort((a, b) => a.name.localeCompare(b.name))
 
     property BluetoothDevice pendingConnect: null
@@ -102,7 +106,7 @@ ColumnLayout {
                 : d.state === BluetoothDeviceState.Connecting ? "Connecting…"
                 : d.state === BluetoothDeviceState.Disconnecting ? "Disconnecting…"
                 : d.connected ? "Connected"
-                : paired ? "Paired"
+                : paired ? "Not connected"
                 : ""
             return [status, root.battery(d)].filter(s => s !== "").join(" · ")
         }
@@ -138,11 +142,20 @@ ColumnLayout {
             spacing: Theme.spaceXs
 
             SectionLabel {
-                visible: root.paired.length > 0
-                text: "Paired"
+                visible: root.connected.length > 0
+                text: "Connected"
             }
             Repeater {
-                model: ScriptModel { values: root.paired }
+                model: ScriptModel { values: root.connected }
+                DeviceRow {}
+            }
+
+            SectionLabel {
+                visible: root.known.length > 0
+                text: "Known devices"
+            }
+            Repeater {
+                model: ScriptModel { values: root.known }
                 DeviceRow {}
             }
 
