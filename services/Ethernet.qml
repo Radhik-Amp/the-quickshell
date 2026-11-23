@@ -7,12 +7,27 @@ import QtQuick
 Singleton {
     id: root
     property bool connected: false
+    // Wired devices: [{ device, state, connection }]
+    property var devices: []
+
+    function setConnected(device: string, on: bool): void {
+        Quickshell.execDetached(["nmcli", "device", on ? "connect" : "disconnect", device])
+    }
+
     Process {
         id: check
-        command: ["nmcli", "-t", "-f", "TYPE,STATE", "device"]
+        command: ["nmcli", "-t", "-f", "DEVICE,TYPE,STATE,CONNECTION", "device"]
         stdout: StdioCollector {
             onStreamFinished: {
-                root.connected = text.split("\n").includes("ethernet:connected")
+                const wired = []
+                for (const line of text.split("\n")) {
+                    // nmcli -t escapes literal colons in values as "\:"
+                    const f = line.replace(/\\:/g, "\u0001").split(":").map(s => s.replace(/\u0001/g, ":"))
+                    if (f[1] === "ethernet")
+                        wired.push({ device: f[0], state: f[2], connection: f[3] ?? "" })
+                }
+                root.devices = wired
+                root.connected = wired.some(d => d.state === "connected")
             }
         }
     }

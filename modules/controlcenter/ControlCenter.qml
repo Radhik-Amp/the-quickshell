@@ -80,15 +80,16 @@ TetheredPanel {
 
                 ControlToggle {
                     Layout.fillWidth: true
-                    readonly property var wifi: Networking.devices.values.find(d => d.type === DeviceType.Wifi)
-                    readonly property var wifiNet: wifi?.networks.values.find(n => n.connected)
-                    icon: Ethernet.connected ? "\u{F0200}" : wifiNet ? "\u{F05A9}" : "\u{F05AA}"
+                    readonly property var wifiNet: Wifi.activeNetwork
+                    icon: Ethernet.connected ? Theme.iconEthernet : wifiNet ? "\u{F05A9}" : "\u{F05AA}"
                     label: "Network"
                     status: Ethernet.connected ? "Wired"
                           : wifiNet ? wifiNet.name
-                          : Networking.wifiEnabled ? "not connected" : "off" 
+                          : Networking.wifiEnabled ? "not connected" : "off"
                     active: Networking.wifiEnabled
+                    expandable: true
                     onClicked: Networking.wifiEnabled = !Networking.wifiEnabled
+                    onExpand: SettingsState.open("network")
                 }
 
                 ControlToggle {
@@ -99,11 +100,13 @@ TetheredPanel {
                     Layout.fillWidth: true
                     icon: "\u{F00AF}"
                     label: "Bluetooth"
-                    status: !adapter.enabled ? "Off"
+                    status: !adapter?.enabled ? "Off"
                           : connected > 0 ? connected + " Connected"
                           : "On"
                     active: adapter?.enabled ?? false
+                    expandable: true
                     onClicked: if (adapter) adapter.enabled = !adapter.enabled
+                    onExpand: SettingsState.open("bluetooth")
                 }
 
                 ControlToggle {
@@ -132,7 +135,9 @@ TetheredPanel {
             ControlSlider {
                 label: "Audio"
                 value: Audio.volume
+                expandable: true
                 onMoved: v => Audio.setVolume(v)
+                onExpand: SettingsState.open("audio")
             }
 
             ControlSlider {

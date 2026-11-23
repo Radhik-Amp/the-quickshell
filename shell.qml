@@ -7,6 +7,7 @@ import qs.modules.wallpaper
 import qs.modules.mediacenter
 import qs.modules.weathercenter
 import qs.modules.systemcenter
+import qs.modules.settings
 
 Scope {
     Bar {}
@@ -17,4 +18,5 @@ Scope {
     MediaCenter {}
     WeatherCenter {}
     SystemCenter {}
+    SettingsPanel {}
 }

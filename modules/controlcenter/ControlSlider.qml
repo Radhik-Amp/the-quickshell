@@ -12,17 +12,28 @@ ColumnLayout {
     property real value: 0
     property real from: 0
     property real to: 100
+    // Shows a › button after the value that emits expand()
+    property bool expandable: false
     signal moved(real value)
-        
+    signal expand()
+
 
     RowLayout {
         Layout.fillWidth: true
         StyledText {
             Layout.fillWidth: true
             text: "●" + " " + root.label
+            elide: Text.ElideRight
         }
         StyledText {
             text: String(Math.round(root.value)).padStart(3, "0")
+        }
+        IconButton {
+            visible: root.expandable
+            implicitWidth: 20
+            implicitHeight: 20
+            text: Theme.iconChevronRight
+            onClicked: root.expand()
         }
     }
 
