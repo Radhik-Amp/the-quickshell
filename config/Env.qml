@@ -50,6 +50,9 @@ Singleton {
     readonly property int lockTimeout: envNumber("VOYAGER_LOCK_TIMEOUT", 600, 1, Infinity, true)
     readonly property int suspendTimeout: envNumber("VOYAGER_SUSPEND_TIMEOUT", 900, 1, Infinity, true)
 
+    // Shared with the greeter: holds the mirrored wallpaper and its state (see greeter/install.sh)
+    readonly property string greeterDir: envPath("VOYAGER_GREETER_DIR", "/var/lib/voyager-greeter")
+
     function fromEnv(name) {
         const value = Quickshell.env(name)
         return value === undefined || value === null ? "" : String(value).trim()
