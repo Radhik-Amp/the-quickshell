@@ -150,6 +150,17 @@ Singleton {
         if (path && !Object.values(root.currentPaths).includes(path)) set(path)
     }
 
+    // Copy the main monitor's wallpaper to where the greeter (another user) can read it.
+    // Overwrites a file the user owns; skipped when the greeter isn't installed.
+    property string mirrored: ""
+    function mirrorForGreeter() {
+        const path = root.currentPaths[Mango.monitor] ?? Object.values(root.currentPaths)[0]
+        if (!path || path === root.mirrored) return
+        root.mirrored = path
+        Quickshell.execDetached(["sh", "-c", '[ -w "$2" ] && cp --no-preserve=all -- "$1" "$2"',
+                                 "sh", path, Env.greeterDir + "/wallpaper"])
+    }
+
     Process {
         id: query
         command: ["awww", "query"]
@@ -171,6 +182,7 @@ Singleton {
                 }
 
                 root.currentPaths = newPaths
+                root.mirrorForGreeter()
                 if (Object.keys(newPaths).length === 0 && root.queryAttempts < 10)
                     retryTimer.restart()
                 else
