@@ -28,6 +28,8 @@ rm -rf "$DEST"
 install -d -m 755 "$DEST"
 cp -rL "$REPO/greeter.qml" "$REPO/components" "$REPO/config" "$REPO/modules" "$REPO/services" "$DEST/"
 install -m 755 "$REPO/greeter/launch.sh" "$DEST/launch.sh"
+REV=$(runuser -u "$USER_NAME" -- git -C "$REPO" rev-parse --short HEAD 2>/dev/null || echo unknown)
+echo "$REV" > "$DEST/REVISION"
 chmod -R a+rX "$DEST"
 
 # 3. Font, system-wide
@@ -75,7 +77,8 @@ EOF
 
 cat <<EOF
 
-Installed to $DEST (greeter user: $GREETER).
+Installed revision $REV to $DEST (greeter user: $GREETER).
+Check later with: cat $DEST/REVISION
 
 To switch from your current display manager (check with: systemctl status display-manager):
   sudo systemctl disable sddm && sudo systemctl enable greetd && reboot
