@@ -27,6 +27,7 @@ getent passwd "$GREETER" >/dev/null || { echo "no greetd/greeter user found; is 
 rm -rf "$DEST"
 install -d -m 755 "$DEST"
 cp -rL "$REPO/greeter.qml" "$REPO/components" "$REPO/config" "$REPO/modules" "$REPO/services" "$DEST/"
+install -m 755 "$REPO/greeter/launch.sh" "$DEST/launch.sh"
 chmod -R a+rX "$DEST"
 
 # 3. Font, system-wide
@@ -69,7 +70,7 @@ cat > "$CONF" <<EOF
 vt = 1
 
 [default_session]
-command = "cage -s -- qs -p $DEST/greeter.qml"
+command = "$DEST/launch.sh"
 user = "$GREETER"
 EOF
 
@@ -84,5 +85,5 @@ To go back:
   sudo systemctl disable greetd && sudo systemctl enable sddm && reboot
 
 If the greeter doesn't come up, switch to a TTY (Ctrl+Alt+F2), log in and
-check: journalctl -b -u greetd
+check: journalctl -b -u greetd and journalctl -b -t voyager-greeter
 EOF

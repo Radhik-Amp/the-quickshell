@@ -96,13 +96,13 @@ exec_once=qs
 
 The shell includes a [greetd](https://sr.ht/~kennylevinsen/greetd/) greeter that uses the same card as the lockscreen, with a username field, a session picker (shown when more than one session is installed) and the suspend/reboot/poweroff buttons. It remembers the last user and session, and shows your current wallpaper blurred behind the card.
 
-greetd runs the greeter as its own user, which can't read `~/.config`, so the install script copies the config to `/usr/local/share/voyager-greeter`, installs your font system-wide, sets up `/var/lib/voyager-greeter` (the mirrored wallpaper and the greeter's state) and writes `/etc/greetd/config.toml` to run it under [cage](https://github.com/cage-kiosk/cage):
+greetd runs the greeter as its own user, which can't read `~/.config`, so the install script copies the config to `/usr/local/share/voyager-greeter`, installs your font system-wide, sets up `/var/lib/voyager-greeter` (the mirrored wallpaper and the greeter's state) and writes `/etc/greetd/config.toml` to run it (`greeter/launch.sh`) under [cage](https://github.com/cage-kiosk/cage):
 
 ```sh
 sudo ~/.config/quickshell/greeter/install.sh
 ```
 
-It prints the commands to switch display managers (e.g. `sudo systemctl disable sddm && sudo systemctl enable greetd`) and to switch back. Re-run it after pulling updates. If the greeter doesn't start, switch to a TTY with Ctrl+Alt+F2 and check `journalctl -b -u greetd`.
+It prints the commands to switch display managers (e.g. `sudo systemctl disable sddm && sudo systemctl enable greetd`) and to switch back. Re-run it after pulling updates. If the greeter doesn't start, switch to a TTY with Ctrl+Alt+F2 and check `journalctl -b -u greetd` (greetd itself) and `journalctl -b -t voyager-greeter` (cage and the greeter).
 
 To try it without logging out, `qs -p ~/.config/quickshell/greeter.qml` opens it as a window (Escape closes it), and `fakegreet 'qs -p ~/.config/quickshell/greeter.qml'` (bundled with greetd) runs it against a fake greetd to test logging in.
 
