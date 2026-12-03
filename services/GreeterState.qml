@@ -101,10 +101,10 @@ Singleton {
         }
     }
 
-    // Let the card fade out before qs exits
+    // Launch once the card's fade-out (250 ms, LockContent) has finished
     Timer {
         id: launchTimer
-        interval: 350
+        interval: 250
         onTriggered: {
             const s = root.session
             if (!s) return root.fail("No session selected")
