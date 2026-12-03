@@ -34,7 +34,6 @@ chmod -R a+rX "$DEST"
 FONT_SRC="$USER_HOME/.local/share/fonts/blexmono-nerd-font"
 if [ -d "$FONT_SRC" ]; then
     install -d -m 755 /usr/local/share/fonts
-    # -L: the font folder is often a symlink into a dotfiles repo; copy the files, not the link
     rm -rf /usr/local/share/fonts/blexmono-nerd-font
     cp -rL "$FONT_SRC" /usr/local/share/fonts/
     chmod -R a+rX /usr/local/share/fonts/blexmono-nerd-font
