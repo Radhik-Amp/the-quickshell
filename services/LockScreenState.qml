@@ -14,6 +14,9 @@ Singleton {
     property bool unlocking: false
     property string message: ""
     property bool suspendPending: false
+    // Shared with GreeterState for LockContent; PAM here always asks for the password only
+    readonly property string prompt: ""
+    readonly property bool promptEcho: false
 
     function lockAndSuspend() {
         console.warn("lock and suspend called")
