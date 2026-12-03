@@ -92,6 +92,20 @@ exec_once=awww-daemon
 exec_once=qs
 ```
 
+### 6. Login screen (optional)
+
+The shell includes a [greetd](https://sr.ht/~kennylevinsen/greetd/) greeter that uses the same card as the lockscreen, with a username field, a session picker (shown when more than one session is installed) and the suspend/reboot/poweroff buttons. It remembers the last user and session, and shows your current wallpaper blurred behind the card.
+
+greetd runs the greeter as its own user, which can't read `~/.config`, so the install script copies the config to `/usr/local/share/voyager-greeter`, installs your font system-wide, sets up `/var/lib/voyager-greeter` (the mirrored wallpaper and the greeter's state) and writes `/etc/greetd/config.toml` to run it under [cage](https://github.com/cage-kiosk/cage):
+
+```sh
+sudo ~/.config/quickshell/greeter/install.sh
+```
+
+It prints the commands to switch display managers (e.g. `sudo systemctl disable sddm && sudo systemctl enable greetd`) and to switch back. Re-run it after pulling updates. If the greeter doesn't start, switch to a TTY with Ctrl+Alt+F2 and check `journalctl -b -u greetd`.
+
+To try it without logging out, `qs -p ~/.config/quickshell/greeter.qml` opens it as a window (Escape closes it), and `fakegreet 'qs -p ~/.config/quickshell/greeter.qml'` (bundled with greetd) runs it against a fake greetd to test logging in.
+
 ## Configuration
 
 ### Settings file
@@ -135,6 +149,7 @@ VOYAGER_WALLPAPER_DIR="~/Pictures/Wallpapers"
 | `VOYAGER_PRECIPITATION_UNIT` | `mm` | `mm` or `inch` |
 | `VOYAGER_LOCK_TIMEOUT` | `600` | Seconds idle before locking |
 | `VOYAGER_SUSPEND_TIMEOUT` | `900` | Seconds idle before suspending |
+| `VOYAGER_GREETER_DIR` | `/var/lib/voyager-greeter` | Where the shell mirrors the current wallpaper for the login screen, and where the greeter keeps its state |
 
 Invalid values, unknown names and malformed lines are reported in the `qs` log, and the setting falls back to its default.
 
