@@ -26,14 +26,16 @@ getent passwd "$GREETER" >/dev/null || { echo "no greetd/greeter user found; is 
 # 2. Config copy the greeter user can read (it can't see ~/.config)
 rm -rf "$DEST"
 install -d -m 755 "$DEST"
-cp -r "$REPO/greeter.qml" "$REPO/components" "$REPO/config" "$REPO/modules" "$REPO/services" "$DEST/"
+cp -rL "$REPO/greeter.qml" "$REPO/components" "$REPO/config" "$REPO/modules" "$REPO/services" "$DEST/"
 chmod -R a+rX "$DEST"
 
 # 3. Font, system-wide
 FONT_SRC="$USER_HOME/.local/share/fonts/blexmono-nerd-font"
 if [ -d "$FONT_SRC" ]; then
     install -d -m 755 /usr/local/share/fonts
-    cp -r "$FONT_SRC" /usr/local/share/fonts/
+    # -L: the font folder is often a symlink into a dotfiles repo; copy the files, not the link
+    rm -rf /usr/local/share/fonts/blexmono-nerd-font
+    cp -rL "$FONT_SRC" /usr/local/share/fonts/
     chmod -R a+rX /usr/local/share/fonts/blexmono-nerd-font
     fc-cache -f /usr/local/share/fonts >/dev/null
 else
