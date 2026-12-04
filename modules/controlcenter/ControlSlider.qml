@@ -65,7 +65,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     implicitHeight: 10
 
-                    color: countFilled ? Qt.rgba(1, 1, 1, 1) : Qt.rgba(1, 1, 1, 0.15)
+                    color: countFilled ? Qt.rgba(1, 1, 1, 1) : Theme.track
                     radius: 2
                     border.width: countFilled ? 1 : 0
                     border.color: countFilled ? Theme.borderColorMuted : "transparent"

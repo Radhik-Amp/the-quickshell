@@ -48,7 +48,7 @@ PanelWindow {
 
                 IconButton {
                     id: wallpaperButton
-                    text: "\u{F02F9}"
+                    text: Theme.iconWallpaper
                     onClicked: Panels.toggle("wallpaper")
 
                     PanelAnchor { name: "wallpaper"; target: wallpaperButton }

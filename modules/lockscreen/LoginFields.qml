@@ -20,9 +20,9 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.preferredHeight: 50
         radius: 5
-        color: Qt.rgba(0, 0, 0, 0.5)
+        color: Theme.scrim
         border.width: 1
-        border.color: "white"
+        border.color: Theme.text
 
         TextField {
             id: userField
@@ -32,8 +32,8 @@ ColumnLayout {
             text: root.auth.username
             enabled: !root.auth.authenticating && !root.auth.unlocking && !root.auth.prompt
             placeholderText: "Username"
-            placeholderTextColor: Qt.rgba(1, 1, 1, 0.4)
-            color: "#ffffff"
+            placeholderTextColor: Theme.placeholder
+            color: Theme.text
             background: null
             font.pixelSize: 15
             verticalAlignment: TextInput.AlignVCenter
@@ -54,7 +54,7 @@ ColumnLayout {
         }
 
         IconButton {
-            text: "\u{F0141}"
+            text: Theme.iconChevronLeft
             onClicked: parent.step(-1)
         }
 
@@ -67,7 +67,7 @@ ColumnLayout {
         }
 
         IconButton {
-            text: "\u{F0142}"
+            text: Theme.iconChevronRight
             onClicked: parent.step(1)
         }
     }

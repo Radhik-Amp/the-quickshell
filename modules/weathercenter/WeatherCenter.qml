@@ -124,7 +124,7 @@ TetheredPanel {
         Layout.fillWidth: true
         visible: Weather.ready
         implicitHeight: 1
-        color: Qt.rgba(1, 1, 1, 0.5)
+        color: Theme.divider
     }
 
     WeatherHourly {
@@ -136,7 +136,7 @@ TetheredPanel {
         Layout.fillWidth: true
         visible: Weather.ready
         implicitHeight: 1
-        color: Qt.rgba(1, 1, 1, 0.5)
+        color: Theme.divider
     }
 
     WeatherDaily {

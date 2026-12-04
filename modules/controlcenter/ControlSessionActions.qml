@@ -15,9 +15,9 @@ RowLayout {
 
         Repeater {
             model: [
-                { label: "\u{F023}", command: ["qs", "ipc", "call", "lockscreen", "lock"] },   
-                { label: "\u{F0904}", command: ["qs", "ipc", "call", "lockscreen", "lockAndSuspend" ] },   
-                { label: "\u{F021}", command: ["systemctl", "reboot"] },
+                { label: Theme.iconLockScreen, command: ["qs", "ipc", "call", "lockscreen", "lock"] },
+                { label: Theme.iconSuspend, command: ["qs", "ipc", "call", "lockscreen", "lockAndSuspend"] },
+                { label: Theme.iconReboot, command: ["systemctl", "reboot"] },
                 // Ends mango; greetd then shows the greeter again
                 { label: Theme.iconLogout, command: ["mmsg", "dispatch", "quit"] }
             ]
@@ -33,7 +33,7 @@ RowLayout {
         Item { Layout.preferredWidth: root.gap }
 
         SessionButton {
-            label: "\u{F011}"
+            label: Theme.iconPowerOff
             command: ["systemctl", "poweroff"]
             holdDuration: 3000
             Layout.preferredWidth: 150

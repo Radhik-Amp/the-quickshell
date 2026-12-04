@@ -16,7 +16,7 @@ Rectangle {
     implicitWidth: 440
     implicitHeight: content.implicitHeight + Theme.padding * 2
     radius: Theme.radius
-    color: Qt.rgba(0, 0, 0, 0.5)
+    color: Theme.scrim
     border.width: Theme.borderWidth
     border.color: Theme.borderColorMuted
 

@@ -84,7 +84,7 @@ TetheredPanel {
     Rectangle {
         Layout.fillWidth: true
         implicitHeight: 1
-        color: Qt.rgba(1, 1, 1, 0.5)
+        color: Theme.divider
     }
 
     SystemProcesses {

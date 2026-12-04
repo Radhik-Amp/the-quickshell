@@ -57,7 +57,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 radius: 2
-                color: Qt.rgba(1, 1, 1, 0.15)
+                color: Theme.track
 
                 Rectangle {
                     anchors.bottom: parent.bottom

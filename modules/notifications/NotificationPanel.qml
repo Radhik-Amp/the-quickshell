@@ -50,7 +50,7 @@ Scope {
                     color: Theme.background
                     border.width: Theme.borderWidth
                     border.color: modelData.urgency === NotificationUrgency.Critical
-                        ? "#E05252" : Theme.borderColor
+                        ? Theme.error : Theme.borderColor
 
                     Timer {
                         running: card.modelData.urgency !== NotificationUrgency.Critical
@@ -145,7 +145,7 @@ Scope {
                     StyledText {
                         text: "Clear all"
                         visible: NotificationService.history.count > 0
-                        color: "#E05252"
+                        color: Theme.error
                         font.pixelSize: Theme.fontSize - 1
                         HoverHandler { cursorShape: Qt.PointingHandCursor }
                         TapHandler {
@@ -178,7 +178,7 @@ Scope {
                         color: "transparent"
                         border.width: Theme.borderWidth
                         border.color: urgency === NotificationUrgency.Critical
-                            ? "#E05252" : Theme.borderColorMuted
+                            ? Theme.error : Theme.borderColorMuted
 
                         ColumnLayout {
                             id: entryCol
@@ -212,9 +212,9 @@ Scope {
                                     StyledText {
                                         id: closeText
                                         anchors.centerIn: parent
-                                        text: "\u{F0156}"
+                                        text: Theme.iconClose
                                         font.pixelSize: Theme.fontSize - 2
-                                        color: hover.hovered ? "#E05252" : "white"
+                                        color: hover.hovered ? Theme.error : Theme.text
                                     }
                                     HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
                                     TapHandler {

@@ -93,7 +93,7 @@ TetheredPanel {
 
                     text: displayPath
                     placeholderText: "Enter path..."
-                    placeholderTextColor: Qt.rgba(1, 1, 1, 0.4)
+                    placeholderTextColor: Theme.placeholder
                     color: Theme.text
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontSize

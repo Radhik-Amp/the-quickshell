@@ -57,7 +57,7 @@ RowLayout {
                     Layout.fillWidth: true
                     implicitHeight: 6
                     radius: 2
-                    color: filled ? Theme.text : Qt.rgba(1, 1, 1, 0.15)
+                    color: filled ? Theme.text : Theme.track
                 }
             }
         }

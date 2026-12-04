@@ -9,7 +9,6 @@ RowLayout {
     spacing: Theme.padding
     Layout.fillWidth: true
     property int gap: 200
-    // Locked sessions only: the greeter has no session to end
     property bool showLogout: false
 
     RowLayout {
@@ -18,11 +17,11 @@ RowLayout {
 
         Repeater {
             model: [
-                { label: "\u{F0904}", command: ["systemctl", "suspend"] },
-                { label: "\u{F021}", command: ["systemctl", "reboot"] },
+                { label: Theme.iconSuspend, command: ["systemctl", "suspend"] },
+                { label: Theme.iconReboot, command: ["systemctl", "reboot"] },
                 // Ends mango; greetd then shows the greeter again
                 ...(root.showLogout ? [{ label: Theme.iconLogout, command: ["mmsg", "dispatch", "quit"] }] : []),
-                { label: "\u{F011}", command: ["systemctl", "poweroff" ] }
+                { label: Theme.iconPowerOff, command: ["systemctl", "poweroff"] }
             ]
         
             SessionButton {

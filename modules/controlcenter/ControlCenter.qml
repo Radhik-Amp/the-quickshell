@@ -26,7 +26,7 @@ TetheredPanel {
     Rectangle {
         Layout.fillWidth: true
         implicitHeight: 1
-        color: Qt.rgba(1, 1, 1, 0.5)
+        color: Theme.divider
     }
 
 
@@ -81,7 +81,7 @@ TetheredPanel {
                 ControlToggle {
                     Layout.fillWidth: true
                     readonly property var wifiNet: Wifi.activeNetwork
-                    icon: Ethernet.connected ? Theme.iconEthernet : wifiNet ? "\u{F05A9}" : "\u{F05AA}"
+                    icon: Ethernet.connected ? Theme.iconEthernet : wifiNet ? Theme.iconWifi : Theme.iconWifiOff
                     label: "Network"
                     status: Ethernet.connected ? "Wired"
                           : wifiNet ? wifiNet.name
@@ -98,7 +98,7 @@ TetheredPanel {
                                                    ? adapter.devices.values.filter(d => d.connected).length
                                                    : 0
                     Layout.fillWidth: true
-                    icon: "\u{F00AF}"
+                    icon: Theme.iconBluetooth
                     label: "Bluetooth"
                     status: !adapter?.enabled ? "Off"
                           : connected > 0 ? connected + " Connected"
@@ -113,7 +113,7 @@ TetheredPanel {
                     property bool fake: false
 
                     Layout.fillWidth: true
-                    icon: "\u{F0594}"
+                    icon: Theme.iconFocus
                     label: "Focus"
                     status: NotificationService.dnd ? "On" : "Off"
                     active: NotificationService.dnd
@@ -122,7 +122,7 @@ TetheredPanel {
 
                 ControlToggle {
                     Layout.fillWidth: true
-                    icon: "\u{F0176}"
+                    icon: Theme.iconCaffeine
                     label: "Caffeinated"
                     status: Idle.caffeine ? "On" : "Off"
                     active: Idle.caffeine
@@ -154,7 +154,7 @@ TetheredPanel {
         visible: NotificationService.history.count !== 0
         Layout.fillWidth: true
         implicitHeight: 1
-        color: Qt.rgba(1, 1, 1, 0.5)
+        color: Theme.divider
     }
 
     ColumnLayout {
@@ -181,7 +181,7 @@ TetheredPanel {
                 radius: Theme.radius
                 color: "transparent"
                 border.width: Theme.borderWidth
-                border.color: urgency === NotificationUrgency.Critical ? "#E05252" : Theme.borderColorMuted
+                border.color: urgency === NotificationUrgency.Critical ? Theme.error : Theme.borderColorMuted
 
                 ColumnLayout {
                     id: notifCol
@@ -223,7 +223,7 @@ TetheredPanel {
     Rectangle {
         Layout.fillWidth: true
         implicitHeight: 1
-        color: Qt.rgba(1, 1, 1, 0.5)
+        color: Theme.divider
     }
 
     ControlSessionActions {}

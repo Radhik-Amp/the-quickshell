@@ -1,3 +1,4 @@
+import qs.config
 import qs.components
 import QtQuick
 import QtQuick.Controls
@@ -180,9 +181,9 @@ Rectangle {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 50
                     radius: 5
-                    color: Qt.rgba(0, 0, 0, 0.5)
+                    color: Theme.scrim
                     border.width: 1
-                    border.color: showError ? "#E05252" : "white"
+                    border.color: showError ? Theme.error : Theme.text
 
                     property bool showError: false
 
@@ -206,8 +207,8 @@ Rectangle {
                             echoMode: root.auth.promptEcho ? TextInput.Normal : TextInput.Password
                             enabled: !root.auth.authenticating && !root.auth.unlocking
                             placeholderText: root.auth.authenticating ? "Verifying..." : (root.auth.prompt || "Enter Password")
-                            placeholderTextColor: Qt.rgba(1, 1, 1, 0.4)
-                            color: "#ffffff"
+                            placeholderTextColor: Theme.placeholder
+                            color: Theme.text
                             background: null
                             font.pixelSize: 15
                             verticalAlignment: TextInput.AlignVCenter
@@ -240,7 +241,7 @@ Rectangle {
                     wrapMode: Text.Wrap
                     horizontalAlignment: Text.AlignHCenter
                     text: root.auth.message
-                    color: "#E05252"
+                    color: Theme.error
                     font.pixelSize: 13
                     opacity: root.auth.authFailed ? 1 : 0
 

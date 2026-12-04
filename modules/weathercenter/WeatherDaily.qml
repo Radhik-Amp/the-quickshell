@@ -64,7 +64,7 @@ ColumnLayout {
                 Layout.alignment: Qt.AlignVCenter
                 implicitHeight: 6
                 radius: 2
-                color: Qt.rgba(1, 1, 1, 0.15)
+                color: Theme.track
 
                 Rectangle {
                     x: (day.modelData.low - Weather.weekLow) / root.span * track.width
