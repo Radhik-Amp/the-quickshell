@@ -17,7 +17,9 @@ RowLayout {
             model: [
                 { label: "\u{F023}", command: ["qs", "ipc", "call", "lockscreen", "lock"] },   
                 { label: "\u{F0904}", command: ["qs", "ipc", "call", "lockscreen", "lockAndSuspend" ] },   
-                { label: "\u{F021}", command: ["systemctl", "reboot"] }   
+                { label: "\u{F021}", command: ["systemctl", "reboot"] },
+                // Ends mango; greetd then shows the greeter again
+                { label: Theme.iconLogout, command: ["mmsg", "dispatch", "quit"] }
             ]
         
             SessionButton {

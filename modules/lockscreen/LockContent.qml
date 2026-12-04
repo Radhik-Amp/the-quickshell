@@ -248,7 +248,10 @@ Rectangle {
                 }
 
                 // Hidden is not inert: keep a stray click from powering off
-                LockSessionActions { enabled: !root.away }
+                LockSessionActions {
+                    enabled: !root.away
+                    showLogout: !root.loggedOut
+                }
             }
         }
     }

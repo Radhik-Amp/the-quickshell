@@ -68,6 +68,7 @@ Singleton {
     readonly property string iconRepeatOnce: "\u{F0458}"
     readonly property string iconRepeatOff: "\u{F0457}"
     readonly property string iconMusic: "\u{F0387}"
+    readonly property string iconLogout: "\u{F08B}"
     readonly property color textMuted: Qt.rgba(1, 1, 1, 0.6)
     readonly property string iconWeatherClear: "\u{F0599}"
     readonly property string iconWeatherClearNight: "\u{F0594}"
