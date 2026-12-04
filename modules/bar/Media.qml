@@ -11,14 +11,7 @@ RowLayout {
 
     spacing: Theme.spaceSm
 
-    readonly property real centerX: {
-        x; width; parent.x; parent.width;
-        return mapToItem(null, width / 2, 0).x + Theme.padding 
-    }
-    onCenterXChanged: Panels.setPosition("media", centerX)
-    Component.onCompleted: Panels.setPosition("media", centerX)
-
-
+    PanelAnchor { name: "media"; target: root }
 
     RowLayout {
         spacing: 0

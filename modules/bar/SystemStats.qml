@@ -1,4 +1,5 @@
 import qs.config
+import qs.components
 import qs.services
 import QtQuick
 import QtQuick.Layouts
@@ -7,12 +8,7 @@ RowLayout {
     id: root
     spacing: Theme.spaceStat
 
-    readonly property real centerX: {
-        x; width; parent.x; parent.width;
-        return mapToItem(null, width / 2, 0).x + Theme.padding
-    }
-    onCenterXChanged: Panels.setPosition("system", centerX)
-    Component.onCompleted: Panels.setPosition("system", centerX)
+    PanelAnchor { name: "system"; target: root }
 
     HoverHandler { cursorShape: Qt.PointingHandCursor }
     TapHandler {

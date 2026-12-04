@@ -1,4 +1,5 @@
 import qs.config
+import qs.components
 import qs.services
 import QtQuick
 
@@ -15,12 +16,7 @@ StatItem {
     widest: "-99°"
     valueAlignment: Text.AlignLeft
 
-    readonly property real centerX: {
-        x; width; parent.x; parent.width;
-        return mapToItem(null, width / 2, 0).x + Theme.padding
-    }
-    onCenterXChanged: Panels.setPosition("weather", centerX)
-    Component.onCompleted: Panels.setPosition("weather", centerX)
+    PanelAnchor { name: "weather"; target: root }
 
     HoverHandler { cursorShape: Qt.PointingHandCursor }
     TapHandler {
