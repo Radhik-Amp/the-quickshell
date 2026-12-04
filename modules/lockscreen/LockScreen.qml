@@ -28,13 +28,27 @@ WlSessionLock {
         id: surface
         color: "black"
 
+        readonly property bool isMain: {
+            const main = Quickshell.screens.find(s => s.name === Mango.monitor) ?? Quickshell.screens[0]
+            return surface.screen?.name === main?.name
+        }
+
         LockContent {
             anchors.fill: parent
             mode: "locked"
             auth: LockScreenState
+            ambient: !LockScreenState.present && !!MediaCenterState.player
+            widgets: surface.isMain && MediaCenterState.player ? lockMedia : null
             wallpaperSource: {
                 const path = Wallpaper.currentPaths[surface.screen?.name]
                 return path ? "file://" + encodeURI(path) : ""
+            }
+
+            onActivity: LockScreenState.notePresence()
+
+            Component {
+                id: lockMedia
+                LockMedia {}
             }
         }
     }

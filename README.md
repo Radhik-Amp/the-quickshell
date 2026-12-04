@@ -149,6 +149,7 @@ VOYAGER_WALLPAPER_DIR="~/Pictures/Wallpapers"
 | `VOYAGER_PRECIPITATION_UNIT` | `mm` | `mm` or `inch` |
 | `VOYAGER_LOCK_TIMEOUT` | `600` | Seconds idle before locking |
 | `VOYAGER_SUSPEND_TIMEOUT` | `900` | Seconds idle before suspending |
+| `VOYAGER_LOCK_PRESENCE_TIMEOUT` | `10` | While media is playing, seconds without input before the lockscreen hides the password card and shows the player |
 | `VOYAGER_GREETER_DIR` | `/var/lib/voyager-greeter` | Where the shell mirrors the current wallpaper for the login screen, and where the greeter keeps its state |
 
 Invalid values, unknown names and malformed lines are reported in the `qs` log, and the setting falls back to its default.

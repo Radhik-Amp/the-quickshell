@@ -1,5 +1,6 @@
 pragma Singleton
 
+import qs.config
 import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Pam
@@ -14,9 +15,24 @@ Singleton {
     property bool unlocking: false
     property string message: ""
     property bool suspendPending: false
-    // Shared with GreeterState for LockContent; PAM here always asks for the password only
     readonly property string prompt: ""
     readonly property bool promptEcho: false
+
+    // Someone is at the machine: input on the lock surface sets it, and it clears after
+    // Env.lockPresenceTimeout without any. LockScreen shows the media card instead of the
+    // password card while it is false.
+    property bool present: false
+
+    function notePresence() {
+        present = true
+        presenceTimer.restart()
+    }
+
+    Timer {
+        id: presenceTimer
+        interval: Env.lockPresenceTimeout * 1000
+        onTriggered: root.present = false
+    }
 
     function lockAndSuspend() {
         console.warn("lock and suspend called")
@@ -32,6 +48,8 @@ Singleton {
         if (!root.locked) {
             authFailed = false
             unlocking = false
+            present = false
+            presenceTimer.stop()
             root.locked = true
         }
     }

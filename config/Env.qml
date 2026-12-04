@@ -49,6 +49,8 @@ Singleton {
     // seconds
     readonly property int lockTimeout: envNumber("VOYAGER_LOCK_TIMEOUT", 600, 1, Infinity, true)
     readonly property int suspendTimeout: envNumber("VOYAGER_SUSPEND_TIMEOUT", 900, 1, Infinity, true)
+    // How long the lockscreen keeps the password card up after the last input, while media is playing
+    readonly property int lockPresenceTimeout: envNumber("VOYAGER_LOCK_PRESENCE_TIMEOUT", 10, 1, Infinity, true)
 
     // Shared with the greeter: holds the mirrored wallpaper and its state (see greeter/install.sh)
     readonly property string greeterDir: envPath("VOYAGER_GREETER_DIR", "/var/lib/voyager-greeter")
