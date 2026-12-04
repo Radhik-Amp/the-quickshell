@@ -1,35 +1,15 @@
-import qs.components
 import qs.config
-import QtQuick
-import QtQuick.Layouts
+import qs.components
 
-
-RowLayout {
-    id: root
-    spacing: Theme.padding
-    Layout.fillWidth: true
-    property int gap: 200
+// Shared by the lockscreen and the greeter (see LockContent)
+SessionRow {
+    // Locked sessions only: the greeter has no session to end
     property bool showLogout: false
 
-    RowLayout {
-        id: left
-        spacing: parent.spacing
-
-        Repeater {
-            model: [
-                { label: Theme.iconSuspend, command: ["systemctl", "suspend"] },
-                { label: Theme.iconReboot, command: ["systemctl", "reboot"] },
-                // Ends mango; greetd then shows the greeter again
-                ...(root.showLogout ? [{ label: Theme.iconLogout, command: ["mmsg", "dispatch", "quit"] }] : []),
-                { label: Theme.iconPowerOff, command: ["systemctl", "poweroff"] }
-            ]
-        
-            SessionButton {
-                required property var modelData
-                Layout.fillWidth: true
-                label: modelData.label
-                command: modelData.command
-            }
-        }
-    }
+    actions: [
+        { icon: Theme.iconSuspend, text: "Sleep", command: ["systemctl", "suspend"] },
+        { icon: Theme.iconReboot, text: "Restart", command: ["systemctl", "reboot"] },
+        // Ends mango; greetd then shows the greeter again
+        ...(showLogout ? [{ icon: Theme.iconLogout, text: "Log out", command: ["mmsg", "dispatch", "quit"] }] : [])
+    ]
 }
