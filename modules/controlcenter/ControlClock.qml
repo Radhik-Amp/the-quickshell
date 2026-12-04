@@ -41,7 +41,7 @@ ColumnLayout {
         Repeater {
             model: root.offset + root.daysInMonth
 
-            Rectangle {
+            Item {
                 required property int index
                 readonly property int day: index - root.offset + 1
                 readonly property bool isToday: day === root.today
@@ -50,12 +50,6 @@ ColumnLayout {
                 Layout.fillWidth: true
                 implicitWidth: digits.width + 4
                 implicitHeight: digits.height + 8
-                color: hover.hovered && day > 0 ? Qt.rgba(0.28, 0.28, 0.28, 0.35) : "transparent"
-                radius: Theme.radius
-
-                HoverHandler {
-                    id: hover
-                }
 
                 StyledText {
                     id: dayText
